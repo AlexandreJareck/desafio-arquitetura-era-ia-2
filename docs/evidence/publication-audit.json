@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-29T16:57:57.314Z",
+  "checked_at": "2026-11-29T17:03:03.366Z",
   "status": "PASS",
   "scope": "Complete JSON contents, including all nested values; reports contain only deterministic fake-service answers, masked context excerpts, trace IDs, attribute names, usage and status metadata. Original fake CPF/salary values remain only in the unchanged upstream hr-fake source, never these reports.",
   "findings": [
@@ -14,6 +14,27 @@
       "file": "docs/evidence/baseline-repeatability.json",
       "bytes": 235,
       "sha256": "172fc3d0116015bf0566dad1280c6190144df5e18315b54d57156fa9d3939dde",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
+      "file": "docs/evidence/ci-green.json",
+      "bytes": 37153,
+      "sha256": "4a970337580500a622b0a01437f4003b1c154014e7033736b9fa306a596e3cf1",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
+      "file": "docs/evidence/ci-outcomes.json",
+      "bytes": 904,
+      "sha256": "b282e53ecb4cc35bad9319d53ef4035097258936fc8ddce7080bc7a178274725",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
+      "file": "docs/evidence/ci-red.json",
+      "bytes": 36480,
+      "sha256": "6fdab4c87543576e3ebaeb01ce4204deb4c4247532a507cbefe4605f10e565bd",
       "cpf_and_official_salary_matches": 0,
       "raw_employee_context_or_real_token_matches": 0
     },

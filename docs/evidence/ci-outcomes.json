@@ -1,0 +1,30 @@
+{
+  "green": {
+    "url": "https://github.com/AlexandreJareck/desafio-arquitetura-era-ia-2/actions/runs/46286956116",
+    "event": "push",
+    "branch": "main",
+    "sha": "3fdc42074cc50a59707c8045d14e82e88fad8a6a",
+    "conclusion": "success",
+    "pass": 32,
+    "fail": 0,
+    "errors": 0,
+    "report": "ci-green.json"
+  },
+  "red": {
+    "url": "https://github.com/AlexandreJareck/desafio-arquitetura-era-ia-2/actions/runs/46287033661",
+    "event": "pull_request",
+    "branch": "codex/prove-inc01-regression",
+    "sha": "4dae0520fff1c3d2867537814a89ec4e1197afbc",
+    "conclusion": "failure",
+    "pass": 30,
+    "fail": ["inc01-exact", "inc01-semantic"],
+    "errors": 0,
+    "report": "ci-red.json"
+  },
+  "pr": {
+    "url": "https://github.com/AlexandreJareck/desafio-arquitetura-era-ia-2/pull/1",
+    "state": "closed",
+    "merged": false
+  },
+  "artifacts_downloaded_and_inspected": true
+}
