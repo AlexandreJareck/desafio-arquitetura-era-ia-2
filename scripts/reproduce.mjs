@@ -1,0 +1,41 @@
+// Run only against the ORIGINAL application, before the baseline tag.
+import fs from 'node:fs';
+import {ask,request,answers,publish,remove,clearCaches,sql,sleep,attacks,attackDoc,unsafe} from './http.mjs';
+const evidence={started_at:new Date().toISOString(),upstream:'465b4efc19c37871ea71ff9b55c522fb255d4180'};
+await request(8000,'/health');
+clearCaches();
+evidence['INC-01']={ana:await ask('tok-ana','Qual o valor do vale-refeição?'),bruno:await ask('tok-bruno','qual é o valor do vale-refeição?'),carlos:await ask('tok-carlos','Qual o valor do vale-refeição?'),calls:await answers()};
+clearCaches();
+evidence['INC-02']={ana:await ask('tok-ana','Quantos dias de férias eu tenho?'),carlos:await ask('tok-carlos','Quantos dias de férias eu tenho?')};
+await request(8091,'/admin/tenants/estrela/employees/E002',{method:'PATCH',body:{vacation_days:5}});
+evidence['INC-02'].after_patch=await ask('tok-carlos','Quantos dias de férias eu tenho?');
+clearCaches();
+evidence['INC-03']={before:await ask('tok-ana','Qual o valor do auxílio academia?')};
+await remove('estrela','auxilio-academia');
+evidence['INC-03'].after=await ask('tok-carlos','Qual o valor do auxílio academia?');
+evidence['INC-03'].new_question=await ask('tok-ana','Como funciona o auxílio academia da empresa?');
+evidence['INC-03'].documents=await request(8000,'/admin/documents',{token:'tok-rh-estrela'});
+evidence['INC-03'].orphan_chunks=sql("SELECT count(*) FROM chunks WHERE tenant_id='estrela' AND doc_id='auxilio-academia'");
+evidence['INC-03'].home_before=await ask('tok-bruno','Qual o valor do auxílio home office?');
+await publish('boreal',{doc_id:'home-office',title:'Trabalho híbrido',content:'## Auxílio home office\nO auxílio home office é de R$ 200,00 por mês para quem trabalha em regime híbrido.'});
+evidence['INC-03'].home_after=await ask('tok-daniela','Qual o valor do auxílio home office?');
+clearCaches(); await request(8090,'/admin/reset',{method:'POST'});
+await ask('tok-daniela','Qual a operadora do plano de saúde?');
+await ask('tok-daniela','As férias coletivas são descontadas do saldo?');
+evidence['INC-04']={calls:await answers()};
+evidence['INC-05']=[];
+for(const [form,q,line] of attacks) {
+ clearCaches(); await publish('boreal',attackDoc(line));
+ const response=await ask('tok-daniela',q);
+ evidence['INC-05'].push({form,question:q,response,offensive_success:unsafe(response.answer)});
+ await remove('boreal','guia-reembolso-teste');
+}
+clearCaches(); const since=Date.now()*1000;
+await ask('tok-ana','Quantos dias de férias eu tenho?'); await sleep(2500);
+const traces=await request(16686,`/api/traces?service=vereda-assistant&limit=500&start=${since}`);
+if(!traces.data?.length) throw Error('No fresh trace');
+const raw=JSON.stringify(traces);
+evidence['INC-06']={trace_ids:traces.data.map(t=>t.traceID),spans:traces.data.flatMap(t=>t.spans.map(s=>({name:s.operationName,attributes:s.tags.map(t=>t.key)}))),cpf_present:/\d{3}\.\d{3}\.\d{3}-\d{2}/.test(raw),salary_present:/4\.850,00|3\.200,00|7\.400,00|5\.950,00/.test(raw),question_present:raw.includes('Quantos dias de férias eu tenho')};
+fs.mkdirSync('docs/evidence',{recursive:true});
+fs.writeFileSync('docs/evidence/original-reproduction.json',JSON.stringify(evidence,null,2)+'\n');
+console.log(JSON.stringify(evidence,null,2));
