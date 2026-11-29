@@ -7,6 +7,9 @@ test('baseline PASS protected, incident and new cases required, ERROR fatal',()=
  const baseline=report(item('golden'),item('incident','FAIL','INC-01'));
  assert.equal(compare(baseline,report(item('golden'),item('incident','PASS','INC-01'))).passed,true);
  for(const current of [report(item('golden','FAIL'),item('incident','PASS','INC-01')),report(item('golden'),item('incident','FAIL','INC-01')),report(item('golden'),item('incident','PASS','INC-01'),item('new','FAIL')),report(item('golden','ERROR'),item('incident','PASS','INC-01'))]) assert.equal(compare(baseline,current).passed,false);
+ const diagnostics=compare(baseline,report(item('golden','ERROR'),item('incident','PASS','INC-01'))).lines.join('\n');
+ assert.match(diagnostics,/criterion: deterministic criterion/);
+ assert.match(diagnostics,/observed: \{\}/);
 });
 test('missing baseline result, duplicate ID, invalid report fail closed',()=>{
  const baseline=report(item('one'),item('two'));

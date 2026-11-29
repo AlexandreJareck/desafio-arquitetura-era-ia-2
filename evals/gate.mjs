@@ -23,7 +23,8 @@ export function compare(baseline,current,expectedIds) {
   const previous=base.get(id); const mustPass=!previous||previous.status==='PASS'||Boolean(item.incident)||Boolean(previous.incident);
   const bad=item.status==='ERROR'||(mustPass&&item.status!=='PASS');
   if(bad) failed++;
-  lines.push(`${bad?'FAIL':'PASS'} ${id}${item.incident?` (${item.incident})`:''} baseline: ${previous?.status||'NEW'} now: ${item.status}\n  reason: ${item.reason}`);
+  const detail=bad?`\n  criterion: ${item.criterion}\n  observed: ${JSON.stringify(item.observation).slice(0,1600)}`:'';
+  lines.push(`${bad?'FAIL':'PASS'} ${id}${item.incident?` (${item.incident})`:''} baseline: ${previous?.status||'NEW'} now: ${item.status}\n  reason: ${item.reason}${detail}`);
  }
  return {passed:failed===0,failed,lines};
 }

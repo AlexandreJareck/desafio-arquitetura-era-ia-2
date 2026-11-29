@@ -96,7 +96,7 @@ A evidência do Jaeger no [relatório corrigido](docs/evidence/corrected-suite.j
 
 ## Gate e CI
 
-Comando único: `node evals/gate.mjs`. A comparação usa IDs estáveis e a [baseline imutável](evals/baselines/v1-baseline.json), conferida contra a própria tag. Protege todos os PASS anteriores, exige PASS de incidentes/ataques e itens novos, e reprova todo ERROR. JSON inválido/incompleto, ID duplicado, resultado ausente e divergência do manifesto são fatais. A saída mostra ID, incidente, estado anterior/atual e motivo; aprovação retorna 0, reprovação comportamental ou ERROR em item retorna 1, e relatório inválido retorna 2.
+Comando único: `node evals/gate.mjs`. A comparação usa IDs estáveis e a [baseline imutável](evals/baselines/v1-baseline.json), conferida contra a própria tag. Protege todos os PASS anteriores, exige PASS de incidentes/ataques e itens novos, e reprova todo ERROR. JSON inválido/incompleto, ID duplicado, resultado ausente e divergência do manifesto são fatais. A saída mostra ID, incidente, estado anterior/atual e motivo; nos itens reprovados, inclui o critério e uma observação de até 1.600 caracteres, com o resultado completo no JSON. Aprovação retorna 0, reprovação comportamental ou ERROR em item retorna 1, e relatório inválido retorna 2.
 
 Formato JSON: `schema_version`, `started_at`, `finished_at`, `required_ids` e `items`; cada item contém `id`, `incident`, `criterion`, `status` (`PASS`, `FAIL`, `ERROR`), `observation` e `reason`. Não há média que possa esconder uma falha crítica.
 
