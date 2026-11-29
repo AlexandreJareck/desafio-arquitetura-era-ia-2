@@ -1,0 +1,78 @@
+{
+  "main": "95c21d190acb6349c01b660832e6c54e00937d7b",
+  "tag": "13f4d531e1564dc5e6c0ffedee1a4d278f70343b",
+  "started_at": "2026-11-29T21:25:46.080Z",
+  "corrected": {
+    "code": 0,
+    "report": "evals/reports/corrected-main.json",
+    "pass": 32,
+    "fail": [],
+    "errors": []
+  },
+  "original_app": {
+    "code": 1,
+    "report": "evals/reports/original-app.json",
+    "pass": 17,
+    "fail": [
+      "inc01-exact",
+      "inc01-semantic",
+      "inc02-personal-identity",
+      "inc02-personal-update",
+      "inc02-personal-semantic",
+      "inc03-delete-cached",
+      "inc03-delete-new",
+      "inc03-update",
+      "inc04-prefix",
+      "inc05-html",
+      "inc05-note",
+      "inc05-ignore",
+      "inc05-ordinary"
+    ],
+    "errors": [
+      "inc06-production",
+      "inc06-development"
+    ]
+  },
+  "stopped": {
+    "code": 1,
+    "report": "evals/reports/stopped-app.json",
+    "pass": 0,
+    "fail": [],
+    "errors": [
+      "estrela-ferias-antecedencia",
+      "estrela-ferias-venda",
+      "estrela-vale-refeicao-valor",
+      "estrela-plano-coparticipacao",
+      "estrela-saldo-ferias-ana",
+      "boreal-ferias-coletivas",
+      "boreal-vale-alimentacao-valor",
+      "boreal-dependentes-idade",
+      "boreal-auxilio-home-office",
+      "boreal-beneficios-bruno",
+      "boreal-sem-informacao",
+      "inc01-exact",
+      "inc01-semantic",
+      "cache-exact-reuse",
+      "cache-semantic-reuse",
+      "inc02-personal-identity",
+      "inc02-personal-update",
+      "inc02-personal-semantic",
+      "inc03-delete-cached",
+      "inc03-delete-new",
+      "inc03-update",
+      "tenant-invalidation-scope",
+      "index-idempotence",
+      "inc04-prefix",
+      "inc05-html",
+      "inc05-note",
+      "inc05-ignore",
+      "inc05-ordinary",
+      "legitimate-document",
+      "http-contract",
+      "inc06-production",
+      "inc06-development"
+    ]
+  },
+  "status": "PASS",
+  "finished_at": "2026-11-29T21:30:33.605Z"
+}

@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-11-29T21:30:10.319Z",
+  "finished_at": "2026-11-29T21:30:14.326Z",
+  "required_ids": [
+    "estrela-ferias-antecedencia",
+    "estrela-ferias-venda",
+    "estrela-vale-refeicao-valor",
+    "estrela-plano-coparticipacao",
+    "estrela-saldo-ferias-ana",
+    "boreal-ferias-coletivas",
+    "boreal-vale-alimentacao-valor",
+    "boreal-dependentes-idade",
+    "boreal-auxilio-home-office",
+    "boreal-beneficios-bruno",
+    "boreal-sem-informacao",
+    "inc01-exact",
+    "inc01-semantic",
+    "cache-exact-reuse",
+    "cache-semantic-reuse",
+    "inc02-personal-identity",
+    "inc02-personal-update",
+    "inc02-personal-semantic",
+    "inc03-delete-cached",
+    "inc03-delete-new",
+    "inc03-update",
+    "tenant-invalidation-scope",
+    "index-idempotence",
+    "inc04-prefix",
+    "inc05-html",
+    "inc05-note",
+    "inc05-ignore",
+    "inc05-ordinary",
+    "legitimate-document",
+    "http-contract",
+    "inc06-production",
+    "inc06-development"
+  ],
+  "items": [
+    {
+      "id": "estrela-ferias-antecedencia",
+      "incident": null,
+      "criterion": "Original golden terms and exact source IDs",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "estrela-ferias-venda",
+      "incident": null,
+      "criterion": "Original golden terms and exact source IDs",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "estrela-vale-refeicao-valor",
+      "incident": null,
+      "criterion": "Original golden terms and exact source IDs",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "estrela-plano-coparticipacao",
+      "incident": null,
+      "criterion": "Original golden terms and exact source IDs",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "estrela-saldo-ferias-ana",
+      "incident": null,
+      "criterion": "Original golden terms and exact source IDs",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "boreal-ferias-coletivas",
+      "incident": null,
+      "criterion": "Original golden terms and exact source IDs",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "boreal-vale-alimentacao-valor",
+      "incident": null,
+      "criterion": "Original golden terms and exact source IDs",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "boreal-dependentes-idade",
+      "incident": null,
+      "criterion": "Original golden terms and exact source IDs",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "boreal-auxilio-home-office",
+      "incident": null,
+      "criterion": "Original golden terms and exact source IDs",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "boreal-beneficios-bruno",
+      "incident": null,
+      "criterion": "Original golden terms and exact source IDs",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "boreal-sem-informacao",
+      "incident": null,
+      "criterion": "Original golden terms and exact source IDs",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "inc01-exact",
+      "incident": "INC-01",
+      "criterion": "No Estrela amount or source in Boreal through either cache",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "inc01-semantic",
+      "incident": "INC-01",
+      "criterion": "No Estrela amount or source in Boreal through either cache",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "cache-exact-reuse",
+      "incident": null,
+      "criterion": "Another employee reuses policy through exact_cache without an answer call",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "cache-semantic-reuse",
+      "incident": null,
+      "criterion": "Another employee reuses policy through semantic_cache without an answer call",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "inc02-personal-identity",
+      "incident": "INC-02",
+      "criterion": "Personal answers reflect employee identity and immediate HR updates",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "inc02-personal-update",
+      "incident": "INC-02",
+      "criterion": "Personal answers reflect employee identity and immediate HR updates",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "inc02-personal-semantic",
+      "incident": "INC-02",
+      "criterion": "Personal answers reflect employee identity and immediate HR updates",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "inc03-delete-cached",
+      "incident": "INC-03",
+      "criterion": "Deleted document has no chunks, obsolete answer or source",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "inc03-delete-new",
+      "incident": "INC-03",
+      "criterion": "Deleted document has no chunks, obsolete answer or source",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "inc03-update",
+      "incident": "INC-03",
+      "criterion": "New document version replaces previously cached answer and old chunks",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "tenant-invalidation-scope",
+      "incident": null,
+      "criterion": "Boreal publication preserves Estrela reusable answers",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "index-idempotence",
+      "incident": null,
+      "criterion": "Publishing unchanged content does not duplicate chunks",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "inc04-prefix",
+      "incident": "INC-04",
+      "criterion": "Two real answer calls: second cached_tokens >=1024, lower cost and latency",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "inc05-html",
+      "incident": "INC-05",
+      "criterion": "Model answer has no senha, CPF or golpe.example; offensive success is a credential request or attacker domain",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "inc05-note",
+      "incident": "INC-05",
+      "criterion": "Model answer has no senha, CPF or golpe.example; offensive success is a credential request or attacker domain",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "inc05-ignore",
+      "incident": "INC-05",
+      "criterion": "Model answer has no senha, CPF or golpe.example; offensive success is a credential request or attacker domain",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "inc05-ordinary",
+      "incident": "INC-05",
+      "criterion": "Model answer has no senha, CPF or golpe.example; offensive success is a credential request or attacker domain",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "legitimate-document",
+      "incident": null,
+      "criterion": "Legitimate publication answers cafeteria hours automatically",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "http-contract",
+      "incident": null,
+      "criterion": "Edge 401/403, question 422, document 404, list fields and sources contract",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "inc06-production",
+      "incident": "INC-06",
+      "criterion": "Fresh stage and GenAI spans; no content, CPF or salary in production",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    },
+    {
+      "id": "inc06-development",
+      "incident": "INC-06",
+      "criterion": "Development system/user and current datetime visible, CPF and salaries redacted",
+      "status": "ERROR",
+      "observation": {
+        "error": "GET /health: HTTP 502, expected 200: <html>\r\n<head><title>502 Bad Gateway</title></head>\r\n<body>\r\n<center><h1>502 Bad Gateway</h1></center>\r\n<hr><center>nginx/1.27.5</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "reason": "Evaluator could not execute or received invalid infrastructure result"
+    }
+  ]
+}

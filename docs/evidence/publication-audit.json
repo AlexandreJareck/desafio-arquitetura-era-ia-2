@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-29T21:25:44.463Z",
+  "checked_at": "2026-11-29T21:31:54.132Z",
   "status": "PASS",
   "scope": "Complete JSON contents, including all nested values; reports contain only deterministic fake-service answers, masked context excerpts, trace IDs, attribute names, usage and status metadata. Original fake CPF/salary values remain only in the unchanged upstream hr-fake source, never these reports.",
   "findings": [
@@ -102,9 +102,51 @@
       "raw_employee_context_or_real_token_matches": 0
     },
     {
+      "file": "docs/evidence/review-fix\\ci-outcome.json",
+      "bytes": 213,
+      "sha256": "706854f4919588e8061d0cc60977601946b3eae0d5ec7b9a2be3534ef78d5f8f",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
+      "file": "docs/evidence/review-fix\\ci.json",
+      "bytes": 38459,
+      "sha256": "77ebb90a52e0ba91eb2e86a2be050fe65bb52aaabae1577f70f698cc9ba70d2f",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
       "file": "docs/evidence/review-fix\\local-gate.json",
       "bytes": 38459,
       "sha256": "d5604c9050c9118d6593e31d6fcfac543da7cf208f579df154d096a78eab0e27",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
+      "file": "docs/evidence/review-fix\\gates\\corrected-main.json",
+      "bytes": 38459,
+      "sha256": "63466f11aa3c60b2a770eebdb5000d3283154800aeb02d31c87f10a61e2ddb84",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
+      "file": "docs/evidence/review-fix\\gates\\gate-outcomes.json",
+      "bytes": 1950,
+      "sha256": "6f4172b85c3ec6b49f64216d8d54b9bf6c5e032210f5547c16bde9fa8e66b0e1",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
+      "file": "docs/evidence/review-fix\\gates\\original-app.json",
+      "bytes": 24307,
+      "sha256": "bad14d15351b8413f6152d43094bdffd9d71806f66e8f1f6c71a41c9673603a0",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
+      "file": "docs/evidence/review-fix\\gates\\stopped-app.json",
+      "bytes": 18075,
+      "sha256": "39c75a35fef15c06f04c73765041157fe5bec9751335e59516766af09a31102e",
       "cpf_and_official_salary_matches": 0,
       "raw_employee_context_or_real_token_matches": 0
     },

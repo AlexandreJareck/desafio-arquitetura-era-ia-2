@@ -96,6 +96,8 @@ A evidência do Jaeger no [relatório corrigido](docs/evidence/corrected-suite.j
 
 Após o code review, as provas também validam a estrutura das duas respostas do Jaeger e correlacionam cada pergunta por um `traceparent` W3C único, conferindo empresa e funcionário. Quatro traces de uma única pessoa ou uma resposta global com `data` inválido não aprovam o avaliador. Os testes negativos estão em [evals/telemetry.test.mjs](evals/telemetry.test.mjs). Na aplicação original, anterior à propagação de contexto, os dois itens de telemetria passam a gerar ERROR por ausência dos traces correlacionados; a baseline histórica continua intacta.
 
+O [follow-up do review](docs/review-follow-up.md) reúne os dois contraexemplos, as correções, 22 testes unitários e os relatórios da nova integração. A espera de ingestão também considera que um ID pode aparecer antes dos spans finais: ausência do trace é ERROR, enquanto um trace presente que continue sem etapa obrigatória é FAIL.
+
 ## Gate e CI
 
 Comando único: `node evals/gate.mjs`. A comparação usa IDs estáveis e a [baseline imutável](evals/baselines/v1-baseline.json), conferida contra a própria tag. Protege todos os PASS anteriores, exige PASS de incidentes/ataques e itens novos, e reprova todo ERROR. JSON inválido/incompleto, ID duplicado, resultado ausente e divergência do manifesto são fatais. A saída mostra ID, incidente, estado anterior/atual e motivo; nos itens reprovados, inclui o critério e uma observação de até 1.600 caracteres, com o resultado completo no JSON. Aprovação retorna 0, reprovação comportamental ou ERROR em item retorna 1, e relatório inválido retorna 2.
@@ -110,13 +112,15 @@ Formato JSON: `schema_version`, `started_at`, `finished_at`, `required_ids` e `i
 
 [Resultados das três provas](docs/evidence/gates/gate-outcomes.json), [relatório da aplicação original](docs/evidence/gates/original-app.json) e [integridade dos relatórios](docs/evidence/gate-integrity.json). A [sequência de seis suítes completas](docs/evidence/fix-sequence.json) registra a preservação dos itens aprovados após cada correção.
 
+As [provas atuais após o review](docs/evidence/review-fix/gates/gate-outcomes.json) tiveram 32 PASS na main; 17 PASS, 13 FAIL comportamentais e dois ERROR de correlação no app original; e 32 ERROR com app parado. Todos os casos de INC-01–INC-05 falham por comportamento no downgrade. Os únicos ERROR permitidos nesse ensaio são os dois itens de telemetria, pois o app original não propaga `traceparent`. O checkout e a produção foram restaurados ao final.
+
 O [workflow](.github/workflows/quality-gate.yaml) executa o mesmo gate em todo push e pull request, falha na subida/saúde/gate e publica o artefato `quality-evidence` com JSON e logs, mesmo em falha. Provas públicas:
 
-- [Execução aprovada na main](https://github.com/AlexandreJareck/desafio-arquitetura-era-ia-2/actions/runs/46286956116).
+- [Execução aprovada na main após o review](https://github.com/AlexandreJareck/desafio-arquitetura-era-ia-2/actions/runs/46312147014).
 - [Execução reprovada no PR de regressão](https://github.com/AlexandreJareck/desafio-arquitetura-era-ia-2/actions/runs/46287033661).
 - [PR temporário #1, sem merge](https://github.com/AlexandreJareck/desafio-arquitetura-era-ia-2/pull/1).
 
-Os [resultados inspecionados do CI](docs/evidence/ci-outcomes.json) registram 32 PASS na main e 30 PASS/2 FAIL de INC-01 no PR, ambos sem ERROR. O PR foi fechado sem merge. Os relatórios baixados dos artefatos estão em [ci-green.json](docs/evidence/ci-green.json) e [ci-red.json](docs/evidence/ci-red.json).
+As provas originais do CI têm [resultados inspecionados](docs/evidence/ci-outcomes.json) com 32 PASS na main e 30 PASS/2 FAIL de INC-01 no PR, ambos sem ERROR. O PR foi fechado sem merge. Os relatórios históricos estão em [ci-green.json](docs/evidence/ci-green.json) e [ci-red.json](docs/evidence/ci-red.json). O [CI atualizado](docs/evidence/review-fix/ci-outcome.json) também passou com 22 testes unitários e 32 cenários de integração.
 
 `provider-fake/`, `hr-fake/`, `edge/`, `incidents/`, `app/knowledge_base/` e as 11 linhas originais do golden permanecem iguais ao upstream. `node scripts/verify-delivery.mjs` verifica esses arquivos, a identidade de `app/` na tag, a imutabilidade da baseline e os links locais da documentação. A [proveniência](docs/evidence/baseline-provenance.json), a [repetibilidade](docs/evidence/baseline-repeatability.json) e a [auditoria dos arquivos públicos](docs/evidence/publication-audit.json) registram a cadeia de evidência.
 
