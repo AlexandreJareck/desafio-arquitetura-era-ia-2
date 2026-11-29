@@ -1,0 +1,84 @@
+{
+  "checked_at": "2026-11-29T16:57:57.314Z",
+  "status": "PASS",
+  "scope": "Complete JSON contents, including all nested values; reports contain only deterministic fake-service answers, masked context excerpts, trace IDs, attribute names, usage and status metadata. Original fake CPF/salary values remain only in the unchanged upstream hr-fake source, never these reports.",
+  "findings": [
+    {
+      "file": "docs/evidence/baseline-provenance.json",
+      "bytes": 885,
+      "sha256": "f96fdb97f2060c4e27ad834ab12fe69112994d599572c8481fc226133d1bb2d7",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
+      "file": "docs/evidence/baseline-repeatability.json",
+      "bytes": 235,
+      "sha256": "172fc3d0116015bf0566dad1280c6190144df5e18315b54d57156fa9d3939dde",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
+      "file": "docs/evidence/corrected-suite.json",
+      "bytes": 37153,
+      "sha256": "510e9140271eefa3356fa946cc4713fa1fd9567ec0ec1db467c64e055b5cbe4c",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
+      "file": "docs/evidence/fix-sequence.json",
+      "bytes": 24132,
+      "sha256": "41d0a0ccd3d528cd2b913d2d78e2875d625b0f8c264c05e6670657bad3ef19f3",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
+      "file": "docs/evidence/gate-integrity.json",
+      "bytes": 3829,
+      "sha256": "3167bdc7d3a3a56c006bb766b2d081a150cb7af85bcab7bfb34cf0d748e73046",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
+      "file": "docs/evidence/original-reproduction.json",
+      "bytes": 6789,
+      "sha256": "67818397d339449e5c50e06cb5b8598a63e2261d42fb53fdaec233e978b895d6",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
+      "file": "docs/evidence/gates\\corrected-main.json",
+      "bytes": 37153,
+      "sha256": "b41b0041e2a9787110019f683c67a2066ed87cde2da8df717d1d1eb28137ded2",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
+      "file": "docs/evidence/gates\\gate-outcomes.json",
+      "bytes": 1946,
+      "sha256": "dfdfac46e7eef2580670364595771fb0baaf57ab4faec5d84aa986a07a66843f",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
+      "file": "docs/evidence/gates\\original-app.json",
+      "bytes": 27882,
+      "sha256": "446de128620c8e675d9120f28ab419387fea0e1e303c8624f505e74d210bf176",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
+      "file": "docs/evidence/gates\\stopped-app.json",
+      "bytes": 18075,
+      "sha256": "6787bb987e1c7a8d345d34cffcce883fe2e8f2173fc9a35f0700b9ec07cda941",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
+      "file": "evals/baselines/v1-baseline.json",
+      "bytes": 27616,
+      "sha256": "a1999f34c78019104a009c4d6b5f92bbfde9ae054f68307470a83a5bfd42f3e8",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    }
+  ]
+}
