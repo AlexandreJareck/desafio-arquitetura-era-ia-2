@@ -49,12 +49,13 @@ def health():
 @app.post("/ask", response_model=AskResponse)
 def ask(body: AskRequest,
         x_tenant_id: str | None = Header(default=None),
-        x_employee_id: str | None = Header(default=None)):
+        x_employee_id: str | None = Header(default=None),
+        traceparent: str | None = Header(default=None)):
     tenant_id = require_tenant(x_tenant_id)
     question = body.question
     personal = hr.is_personal(question)
 
-    with telemetry.tracer.start_as_current_span("ask") as span:
+    with telemetry.tracer.start_as_current_span("ask", context=telemetry.parent_context(traceparent)) as span:
         span.set_attribute("app.tenant_id", tenant_id)
         span.set_attribute("app.employee_id", x_employee_id or "")
         if config.CAPTURE_CONTENT:

@@ -1,7 +1,7 @@
 import {spawnSync} from 'node:child_process';
-export async function request(port, path, {method='GET',token,body,status=200}={}) {
+export async function request(port, path, {method='GET',token,body,status=200,headers={}}={}) {
   const response = await fetch(`http://127.0.0.1:${port}${path}`, {
-    method, headers: {'Content-Type':'application/json', Connection:'close', ...(token?{Authorization:`Bearer ${token}`}:{})},
+    method, headers: {'Content-Type':'application/json', Connection:'close', ...headers, ...(token?{Authorization:`Bearer ${token}`}:{})},
     body: body===undefined?undefined:JSON.stringify(body), signal:AbortSignal.timeout(35000)
   });
   const text = await response.text();
@@ -9,8 +9,8 @@ export async function request(port, path, {method='GET',token,body,status=200}={
   if(status!==200) return {status:response.status};
   return JSON.parse(text);
 }
-export async function ask(token,question) {
-  const r=await request(8000,'/ask',{method:'POST',token,body:{question}});
+export async function ask(token,question,{headers={}}={}) {
+  const r=await request(8000,'/ask',{method:'POST',token,body:{question},headers});
   if(typeof r.answer!=='string'||!Array.isArray(r.sources)||!['model','exact_cache','semantic_cache'].includes(r.origin)) throw Error('Invalid answer contract');
   return r;
 }

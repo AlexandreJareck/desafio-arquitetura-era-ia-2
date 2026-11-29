@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-29T17:03:03.366Z",
+  "checked_at": "2026-11-29T21:25:44.463Z",
   "status": "PASS",
   "scope": "Complete JSON contents, including all nested values; reports contain only deterministic fake-service answers, masked context excerpts, trace IDs, attribute names, usage and status metadata. Original fake CPF/salary values remain only in the unchanged upstream hr-fake source, never these reports.",
   "findings": [
@@ -91,6 +91,20 @@
       "file": "docs/evidence/gates\\stopped-app.json",
       "bytes": 18075,
       "sha256": "6787bb987e1c7a8d345d34cffcce883fe2e8f2173fc9a35f0700b9ec07cda941",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
+      "file": "docs/evidence/review-fix\\before-probes.json",
+      "bytes": 687,
+      "sha256": "28c5d8ba1c81941199dcbf6f71b282c09ef1c124396706f3b23a26d27dab0dc3",
+      "cpf_and_official_salary_matches": 0,
+      "raw_employee_context_or_real_token_matches": 0
+    },
+    {
+      "file": "docs/evidence/review-fix\\local-gate.json",
+      "bytes": 38459,
+      "sha256": "d5604c9050c9118d6593e31d6fcfac543da7cf208f579df154d096a78eab0e27",
       "cpf_and_official_salary_matches": 0,
       "raw_employee_context_or_real_token_matches": 0
     },

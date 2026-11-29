@@ -18,7 +18,7 @@ jobs:
       - name: Verify protected upstream files and gate integrity
         run: |
           git diff --exit-code 465b4efc19c37871ea71ff9b55c522fb255d4180 -- provider-fake/ hr-fake/ edge/ incidents/ app/knowledge_base/ evals/golden.jsonl
-          node --test evals/gate.test.mjs
+          node --test evals/gate.test.mjs evals/telemetry.test.mjs
       - name: Start clean production environment
         run: |
           cp .env.example .env

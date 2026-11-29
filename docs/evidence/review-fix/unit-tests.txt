@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: baseline PASS protected, incident and new cases required, ERROR fatal
+ok 1 - baseline PASS protected, incident and new cases required, ERROR fatal
+  ---
+  duration_ms: 1.8659
+  type: 'test'
+  ...
+# Subtest: missing baseline result, duplicate ID, invalid report fail closed
+ok 2 - missing baseline result, duplicate ID, invalid report fail closed
+  ---
+  duration_ms: 0.7464
+  type: 'test'
+  ...
+# Subtest: valid production traces match all four actual request IDs
+ok 3 - valid production traces match all four actual request IDs
+  ---
+  duration_ms: 5.6035
+  type: 'test'
+  ...
+# Subtest: valid development traces match all four actual request IDs
+ok 4 - valid development traces match all four actual request IDs
+  ---
+  duration_ms: 4.7621
+  type: 'test'
+  ...
+# Subtest: invalid global Jaeger result is an evaluator error: string data
+ok 5 - invalid global Jaeger result is an evaluator error: string data
+  ---
+  duration_ms: 4.0658
+  type: 'test'
+  ...
+# Subtest: invalid global Jaeger result is an evaluator error: object data
+ok 6 - invalid global Jaeger result is an evaluator error: object data
+  ---
+  duration_ms: 0.4065
+  type: 'test'
+  ...
+# Subtest: invalid global Jaeger result is an evaluator error: missing data
+ok 7 - invalid global Jaeger result is an evaluator error: missing data
+  ---
+  duration_ms: 0.4713
+  type: 'test'
+  ...
+# Subtest: invalid global Jaeger result is an evaluator error: null data
+ok 8 - invalid global Jaeger result is an evaluator error: null data
+  ---
+  duration_ms: 0.6506
+  type: 'test'
+  ...
+# Subtest: invalid global Jaeger result is an evaluator error: empty data
+ok 9 - invalid global Jaeger result is an evaluator error: empty data
+  ---
+  duration_ms: 3.1496
+  type: 'test'
+  ...
+# Subtest: invalid global Jaeger result is an evaluator error: invalid trace
+ok 10 - invalid global Jaeger result is an evaluator error: invalid trace
+  ---
+  duration_ms: 0.3608
+  type: 'test'
+  ...
+# Subtest: invalid global Jaeger result is an evaluator error: invalid spans
+ok 11 - invalid global Jaeger result is an evaluator error: invalid spans
+  ---
+  duration_ms: 1.9616
+  type: 'test'
+  ...
+# Subtest: invalid global Jaeger result is an evaluator error: backend error
+ok 12 - invalid global Jaeger result is an evaluator error: backend error
+  ---
+  duration_ms: 1.1544
+  type: 'test'
+  ...
+# Subtest: invalid global Jaeger result is an evaluator error: duplicate trace
+ok 13 - invalid global Jaeger result is an evaluator error: duplicate trace
+  ---
+  duration_ms: 0.4308
+  type: 'test'
+  ...
+# Subtest: four unrelated Ana traces cannot hide missing Carlos, Bruno and Daniela traces
+ok 14 - four unrelated Ana traces cannot hide missing Carlos, Bruno and Daniela traces
+  ---
+  duration_ms: 1.455
+  type: 'test'
+  ...
+# Subtest: one missing correlated trace remains ERROR despite unrelated model traffic
+ok 15 - one missing correlated trace remains ERROR despite unrelated model traffic
+  ---
+  duration_ms: 1.8036
+  type: 'test'
+  ...
+# Subtest: wait for final span ingestion after all trace IDs become visible
+ok 16 - wait for final span ingestion after all trace IDs become visible
+  ---
+  duration_ms: 0.6428
+  type: 'test'
+  ...
+# Subtest: correct trace ID with wrong app.employee_id is a behavioral FAIL
+ok 17 - correct trace ID with wrong app.employee_id is a behavioral FAIL
+  ---
+  duration_ms: 0.6577
+  type: 'test'
+  ...
+# Subtest: correct trace ID with wrong app.tenant_id is a behavioral FAIL
+ok 18 - correct trace ID with wrong app.tenant_id is a behavioral FAIL
+  ---
+  duration_ms: 0.3515
+  type: 'test'
+  ...
+# Subtest: missing required model span is FAIL rather than a false PASS
+ok 19 - missing required model span is FAIL rather than a false PASS
+  ---
+  duration_ms: 1.5122
+  type: 'test'
+  ...
+# Subtest: unrelated background traces do not invalidate four complete correlated traces
+ok 20 - unrelated background traces do not invalidate four complete correlated traces
+  ---
+  duration_ms: 0.541
+  type: 'test'
+  ...
+# Subtest: fresh query and tag corruption also fail closed
+ok 21 - fresh query and tag corruption also fail closed
+  ---
+  duration_ms: 0.5649
+  type: 'test'
+  ...
+# Subtest: Jaeger shortened hexadecimal IDs still correlate after normalization
+ok 22 - Jaeger shortened hexadecimal IDs still correlate after normalization
+  ---
+  duration_ms: 0.5992
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 254.0028

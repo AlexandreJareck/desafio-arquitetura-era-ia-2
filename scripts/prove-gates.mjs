@@ -30,7 +30,11 @@ try {
  reset('corrected-main'); result.corrected=gate('corrected-main'); assert.equal(result.corrected.code,0);
  command('git',['checkout','--no-overlay','v1-baseline','--','app']);
  reset('original-app'); result.original_app=gate('original-app');
- assert.notEqual(result.original_app.code,0); assert(result.original_app.fail.some(id=>/^inc0[1-5]-/.test(id))); assert.equal(result.original_app.errors.length,0);
+ assert.notEqual(result.original_app.code,0);
+ const baseline=JSON.parse(fs.readFileSync('evals/baselines/v1-baseline.json','utf8'));
+ for(const item of baseline.items.filter(i=>i.incident&&i.incident!=='INC-06')) assert(result.original_app.fail.includes(item.id),`Expected behavioral regression: ${item.id}`);
+ // The original app has no W3C propagation: its missing correlated traces must be ERROR.
+ assert(result.original_app.errors.every(id=>id==='inc06-production'||id==='inc06-development'));
  command('git',['checkout','--no-overlay',main,'--','app']); reset('stopped-app');
  command('docker',['compose','stop','app']); result.stopped=gate('stopped-app');
  assert.notEqual(result.stopped.code,0); assert(result.stopped.errors.length>0);

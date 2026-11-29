@@ -52,7 +52,7 @@ node evals/gate.mjs
 O comando do gate executa a suíte; não é preciso executar a suíte separadamente antes dele. Cada execução grava seu próprio JSON em `evals/reports/`, sem regenerar a baseline. Testes de integridade do gate:
 
 ```sh
-node --test evals/gate.test.mjs
+node --test evals/gate.test.mjs evals/telemetry.test.mjs
 node evals/check-integrity.mjs
 ```
 
@@ -94,13 +94,15 @@ Uma configuração, `config.CAPTURE_CONTENT`, deriva de `APP_ENV`. Em produção
 
 A evidência do Jaeger no [relatório corrigido](docs/evidence/corrected-suite.json) inclui IDs dos traces, spans/atributos, uso do modelo, papéis das mensagens, timestamps e campos pessoais redigidos. Não publica prompts pessoais brutos. As verificações exigem traces novos de quatro funcionários e buscam CPF e os quatro salários oficiais nos 500 traces recentes. Backend indisponível ou trace ausente é ERROR; atributo obrigatório ausente é FAIL.
 
+Após o code review, as provas também validam a estrutura das duas respostas do Jaeger e correlacionam cada pergunta por um `traceparent` W3C único, conferindo empresa e funcionário. Quatro traces de uma única pessoa ou uma resposta global com `data` inválido não aprovam o avaliador. Os testes negativos estão em [evals/telemetry.test.mjs](evals/telemetry.test.mjs). Na aplicação original, anterior à propagação de contexto, os dois itens de telemetria passam a gerar ERROR por ausência dos traces correlacionados; a baseline histórica continua intacta.
+
 ## Gate e CI
 
 Comando único: `node evals/gate.mjs`. A comparação usa IDs estáveis e a [baseline imutável](evals/baselines/v1-baseline.json), conferida contra a própria tag. Protege todos os PASS anteriores, exige PASS de incidentes/ataques e itens novos, e reprova todo ERROR. JSON inválido/incompleto, ID duplicado, resultado ausente e divergência do manifesto são fatais. A saída mostra ID, incidente, estado anterior/atual e motivo; nos itens reprovados, inclui o critério e uma observação de até 1.600 caracteres, com o resultado completo no JSON. Aprovação retorna 0, reprovação comportamental ou ERROR em item retorna 1, e relatório inválido retorna 2.
 
 Formato JSON: `schema_version`, `started_at`, `finished_at`, `required_ids` e `items`; cada item contém `id`, `incident`, `criterion`, `status` (`PASS`, `FAIL`, `ERROR`), `observation` e `reason`. Não há média que possa esconder uma falha crítica.
 
-| Prova local, em ambiente limpo | Resultado observado |
+| Prova local anterior ao endurecimento do avaliador, em ambiente limpo | Resultado observado |
 |---|---|
 | `main` corrigida | Gate aprovado: 32 PASS, zero FAIL/ERROR. |
 | Somente `app/` da tag, via `git checkout --no-overlay v1-baseline -- app` | Gate reprovado: 17 PASS e 15 FAIL comportamentais, zero ERROR. |

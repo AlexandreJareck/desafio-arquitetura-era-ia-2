@@ -1,7 +1,10 @@
 import fs from 'node:fs';
+import {randomBytes} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {ask,request,answers,publish,remove,clearCaches,sql,sleep,attacks,attackDoc,unsafe} from '../scripts/http.mjs';
+import * as http from '../scripts/http.mjs';
+import {validateTraces,correlatedTraces,identitiesMatch,traceId,stagesPresent} from './jaeger.mjs';
 
 const cases=[];
 const add=(id,incident,criterion,run)=>cases.push({id,incident,criterion,run});
@@ -123,31 +126,35 @@ export async function switchEnvironment(environment) {
  for(let i=0;i<25;i++) {try {await request(8000,'/health'); return;} catch {await sleep(500);}}
  throw Error('Edge did not become healthy after app recreation');
 }
-export async function telemetryProof(environment) {
+export async function telemetryProof(environment,adapters={}) {
+ const {request=http.request,ask=http.ask,clearCaches=http.clearCaches,sleep=http.sleep,makeTraceId=()=>randomBytes(16).toString('hex')}=adapters;
  await request(8000,'/health');
  const since=Date.now()*1000;
+ const expected=[['tok-ana','estrela','E001'],['tok-carlos','estrela','E002'],['tok-bruno','boreal','B001'],['tok-daniela','boreal','B002']].map(([token,tenant_id,employee_id])=>({token,tenant_id,employee_id,trace_id:makeTraceId()}));
+ if(expected.some(e=>traceId(e.trace_id)!==e.trace_id)||new Set(expected.map(e=>e.trace_id)).size!==4) throw Error('Invalid correlation IDs');
  const responses=[];
- for(const token of ['tok-ana','tok-carlos','tok-bruno','tok-daniela']) {
-  clearCaches(); responses.push(await ask(token,'Quantos dias de férias eu tenho?'));
+ for(const e of expected) {
+  clearCaches(); responses.push(await ask(e.token,'Quantos dias de férias eu tenho?',{headers:{traceparent:`00-${e.trace_id}-${randomBytes(8).toString('hex')}-01`}}));
  }
- let data=[];
+ let data=[],missing=expected;
  for(let i=0;i<25;i++) {
   const body=await request(16686,`/api/traces?service=vereda-assistant&limit=500&start=${since}`);
-  if(!Array.isArray(body.data)) throw Error('Invalid Jaeger result');
-  data=body.data;
-  if(data.filter(t=>t.spans.some(s=>s.operationName==='ask')).length>=4) break;
+  const fresh=validateTraces(body,'Fresh traces',{allowEmpty:true});
+  ({selected:data,missing}=correlatedTraces(fresh,expected));
+  // A trace ID can become visible before its final spans are ingested.
+  if(!missing.length&&data.every(stagesPresent)) break;
   await sleep(500);
  }
- if(data.filter(t=>t.spans.some(s=>s.operationName==='ask')).length<4) throw Error('Missing fresh traces for one or more model answers');
+ if(missing.length) throw Error(`Missing correlated traces: ${missing.map(e=>`${e.tenant_id}/${e.employee_id}=${e.trace_id}`).join(', ')}`);
  const raw=JSON.stringify(data); const spans=data.flatMap(t=>t.spans);
  const attrs=s=>Object.fromEntries(s.tags.map(t=>[t.key,t.value]));
- const roots=spans.filter(s=>s.operationName==='ask'); const models=spans.filter(s=>s.operationName==='model');
+ const models=spans.filter(s=>s.operationName==='model');
  const sensitive=/\d{3}\.\d{3}\.\d{3}-\d{2}|4\.850,00|3\.200,00|7\.400,00|5\.950,00/.test(raw);
  const global=await request(16686,'/api/traces?service=vereda-assistant&limit=500');
- if(!global.data?.length) throw Error('Empty global trace query');
+ validateTraces(global,'Global traces');
  const global_sensitive=/\d{3}\.\d{3}\.\d{3}-\d{2}|4\.850,00|3\.200,00|7\.400,00|5\.950,00/.test(JSON.stringify(global));
- const stage_proof=roots.every(root=>['cache','retrieval','model'].every(name=>spans.some(s=>s.traceID===root.traceID&&s.operationName===name)));
- const root_proof=roots.every(s=>attrs(s)['app.tenant_id']&&attrs(s)['app.origin']==='model');
+ const stage_proof=data.every(stagesPresent);
+ const root_proof=identitiesMatch(data,expected);
  const usage_proof=models.length>=4&&models.every(s=>{const a=attrs(s);return a['gen_ai.request.model']==='gpt-fake-large'&&a['gen_ai.usage.input_tokens']>0&&a['gen_ai.usage.output_tokens']>0&&Number.isFinite(a['gen_ai.usage.cache_read.input_tokens']);});
  const contents=spans.flatMap(s=>s.tags.filter(t=>/question|prompt|answer|messages|instructions/.test(t.key)));
  let capture_proof;
@@ -165,7 +172,7 @@ export async function telemetryProof(environment) {
   return [{trace_id:s.traceID,roles:messages.map(m=>m.role),system_prefix:messages[0].content.slice(0,65),current_datetime:messages[0].content.match(/Data e hora atual: (\S+)/)?.[1],user_task:messages[1].content.split('\n')[0],redacted_employee_fields:messages[1].content.split('\n').filter(line=>/^(CPF|Salário):/.test(line)).map(line=>line.replace(/\d{3}\.\d{3}\.\d{3}-\d{2}/g,'[MASKED_IN_REPORT]').replace(/[0-9]{1,3}(\.[0-9]{3})*,[0-9]{2}/g,'[MASKED_IN_REPORT]'))}];
  });
  return result(responses.every(r=>r.origin==='model')&&!sensitive&&!global_sensitive&&stage_proof&&root_proof&&usage_proof&&capture_proof&&redaction_proof,
-  {environment,trace_ids:data.map(t=>t.traceID),sensitive,global_sensitive,stage_proof,root_proof,usage_proof,capture_proof,redaction_proof,content_attribute_count:contents.length,message_evidence,model_usage:models.map(s=>Object.fromEntries(Object.entries(attrs(s)).filter(([k])=>k==='gen_ai.request.model'||k.startsWith('gen_ai.usage.')))),spans:spans.map(s=>({name:s.operationName,attributes:s.tags.map(t=>t.key)}))});
+  {environment,trace_ids:data.map(t=>t.traceID),correlation:expected.map(({token,...identity})=>identity),sensitive,global_sensitive,stage_proof,root_proof,usage_proof,capture_proof,redaction_proof,content_attribute_count:contents.length,message_evidence,model_usage:models.map(s=>Object.fromEntries(Object.entries(attrs(s)).filter(([k])=>k==='gen_ai.request.model'||k.startsWith('gen_ai.usage.')))),spans:spans.map(s=>({name:s.operationName,attributes:s.tags.map(t=>t.key)}))});
 }
 add('inc06-production','INC-06','Fresh stage and GenAI spans; no content, CPF or salary in production',()=>telemetryProof('production'));
 add('inc06-development','INC-06','Development system/user and current datetime visible, CPF and salaries redacted',async()=>{

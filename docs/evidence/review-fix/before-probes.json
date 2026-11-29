@@ -1,0 +1,30 @@
+{
+  "synthetic_negative_tests": true,
+  "source_sha": "2ffddb66fcf045c5cb86b640e6be9485f7ecb332",
+  "outcomes": [
+    {
+      "name": "valid-control",
+      "synthetic_fixture": true,
+      "expected": "PASS",
+      "actual": "PASS",
+      "root_proof": true,
+      "trace_count": 4
+    },
+    {
+      "name": "invalid-global-response",
+      "synthetic_fixture": true,
+      "expected": "FAIL or ERROR",
+      "actual": "PASS",
+      "root_proof": true,
+      "trace_count": 4
+    },
+    {
+      "name": "unrelated-employee-traces",
+      "synthetic_fixture": true,
+      "expected": "FAIL or ERROR",
+      "actual": "PASS",
+      "root_proof": true,
+      "trace_count": 4
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 """Traces da aplicação, exportados por OTLP/HTTP."""
 
 from opentelemetry import trace
+from opentelemetry.propagate import extract
 from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
 from opentelemetry.sdk.resources import Resource
 from opentelemetry.sdk.trace import TracerProvider
@@ -19,3 +20,8 @@ def setup() -> None:
 
 
 tracer = trace.get_tracer("assistant")
+
+
+def parent_context(traceparent: str | None):
+    """Accept bounded W3C trace context for request-to-trace correlation."""
+    return extract({"traceparent": traceparent}) if traceparent and len(traceparent) <= 512 else None
