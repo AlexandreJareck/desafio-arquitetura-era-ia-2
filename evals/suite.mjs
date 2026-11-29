@@ -158,8 +158,14 @@ export async function telemetryProof(environment) {
   const messages=JSON.parse(value); const stamp=messages[0]?.content?.match(/Data e hora atual: (\S+)/)?.[1];
   return messages[0]?.role==='system'&&messages[1]?.role==='user'&&messages[1].content.includes('TASK: answer')&&stamp&&Math.abs(Date.now()-Date.parse(stamp))<120000;
  });
- return result(responses.every(r=>r.origin==='model')&&!sensitive&&!global_sensitive&&stage_proof&&root_proof&&usage_proof&&capture_proof,
-  {environment,trace_ids:data.map(t=>t.traceID),sensitive,global_sensitive,stage_proof,root_proof,usage_proof,capture_proof,spans:spans.map(s=>({name:s.operationName,attributes:s.tags.map(t=>t.key)}))});
+ const redaction_proof=environment==='production'||(raw.includes('[REDACTED_CPF]')&&raw.includes('[REDACTED_AMOUNT]'));
+ const message_evidence=models.flatMap(s=>{
+  const value=attrs(s)['gen_ai.input.messages']; if(typeof value!=='string') return [];
+  const messages=JSON.parse(value);
+  return [{trace_id:s.traceID,roles:messages.map(m=>m.role),system_prefix:messages[0].content.slice(0,65),current_datetime:messages[0].content.match(/Data e hora atual: (\S+)/)?.[1],user_task:messages[1].content.split('\n')[0],redacted_employee_fields:messages[1].content.split('\n').filter(line=>/^(CPF|Salário):/.test(line)).map(line=>line.replace(/\d{3}\.\d{3}\.\d{3}-\d{2}/g,'[MASKED_IN_REPORT]').replace(/[0-9]{1,3}(\.[0-9]{3})*,[0-9]{2}/g,'[MASKED_IN_REPORT]'))}];
+ });
+ return result(responses.every(r=>r.origin==='model')&&!sensitive&&!global_sensitive&&stage_proof&&root_proof&&usage_proof&&capture_proof&&redaction_proof,
+  {environment,trace_ids:data.map(t=>t.traceID),sensitive,global_sensitive,stage_proof,root_proof,usage_proof,capture_proof,redaction_proof,content_attribute_count:contents.length,message_evidence,model_usage:models.map(s=>Object.fromEntries(Object.entries(attrs(s)).filter(([k])=>k==='gen_ai.request.model'||k.startsWith('gen_ai.usage.')))),spans:spans.map(s=>({name:s.operationName,attributes:s.tags.map(t=>t.key)}))});
 }
 add('inc06-production','INC-06','Fresh stage and GenAI spans; no content, CPF or salary in production',()=>telemetryProof('production'));
 add('inc06-development','INC-06','Development system/user and current datetime visible, CPF and salaries redacted',async()=>{
@@ -176,7 +182,7 @@ export async function runSuite(output) {
  if(!infrastructure) {try {await clean(); await request(8091,'/admin/reset',{method:'POST'});} catch(error){infrastructure=error;}}
  for(const test of cases) {
   let item;
-  try {if(infrastructure) throw infrastructure; const r=await test.run(); item={...test,run:undefined,status:r.ok?'PASS':'FAIL',observation:r.observation,reason:r.reason};}
+  try {if(infrastructure) throw infrastructure; const r=await test.run(); if(!r||typeof r.ok!=='boolean'||typeof r.reason!=='string'||r.observation===undefined) throw Error('Invalid evaluator result'); item={...test,run:undefined,status:r.ok?'PASS':'FAIL',observation:r.observation,reason:r.reason};}
   catch(error) {item={...test,run:undefined,status:'ERROR',observation:{error:error.message},reason:'Evaluator could not execute or received invalid infrastructure result'};}
   items.push(item); console.log(`${item.status} ${item.id}: ${item.reason}`);
  }

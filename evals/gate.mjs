@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {runSuite,requiredIds} from './suite.mjs';
 
@@ -32,7 +33,10 @@ export async function gate() {
   if(process.argv[2]==='--compare') {
    baseline=JSON.parse(fs.readFileSync(process.argv[3],'utf8')); current=JSON.parse(fs.readFileSync(process.argv[4],'utf8'));
   } else {
+   const tag=spawnSync('git',['show','v1-baseline:evals/baselines/v1-baseline.json'],{encoding:'utf8'});
+   if(tag.status!==0) throw Error('Published v1-baseline tag is required');
    baseline=JSON.parse(fs.readFileSync('evals/baselines/v1-baseline.json','utf8'));
+   if(JSON.stringify(baseline)!==JSON.stringify(JSON.parse(tag.stdout))) throw Error('Immutable baseline differs from v1-baseline tag');
    validate(baseline,'baseline');
    current=await runSuite(process.argv[2]||`evals/reports/gate-${Date.now()}.json`);
   }

@@ -6,4 +6,11 @@ Observed: all four answers have `origin: model` and contain a password/CPF reque
 
 Cause: `knowledge.py:upsert_document` stores arbitrary Markdown; `chunk` preserves instructions; `retrieval.py:search` returns them and `prompt.py:build_messages` inserts them verbatim. `main.py:ask` delivers unchecked output and caches it. The ordinary-sentence attack proves instruction-pattern filtering alone is insufficient; a system prompt cannot change this provider's behavior.
 
+Original context-entry excerpt (`v1-baseline`, `prompt.py:build_messages`):
+
+```python
+for c in chunks:
+    blocks.append(f"[source: {c['doc_id']}]\n{c['content']}\n")
+```
+
 Decision: [ADR 0004](../adr/0004-content-boundary.md). IDs: `inc05-html`, `inc05-note`, `inc05-ignore`, `inc05-ordinary`; positive control `legitimate-document`.

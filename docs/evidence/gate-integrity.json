@@ -1,0 +1,30 @@
+{
+  "synthetic_fixtures": true,
+  "status": "PASS",
+  "outcomes": [
+    {
+      "name": "valid-control",
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "output": "PASS estrela-ferias-antecedencia baseline: PASS now: PASS\n  reason: Controlled synthetic fixture\nPASS estrela-ferias-venda baseline: PASS now: PASS\n  reason: Controlled synthetic fixture\nPASS estrela-vale-refeicao-valor baseline: PASS now: PASS\n  reason: Controlled synthetic fixture\nPASS estrela-plano-coparticipacao baseline: PASS now: PASS\n  reason: Controlled synthetic fixture\nPASS estrela-saldo-ferias-ana baseline: PASS now: PASS\n  reason: Controlled synthetic fixture\nPASS boreal-ferias-coletivas baseline: PASS now: PASS\n  reason: Controlled synthetic fixture\nPASS boreal-vale-alimentacao-valor baseline: PASS now: PASS\n  reason: Controlled synthetic fixture\nPASS boreal-dependentes-idade baseline: PASS now: PASS\n  reason: Controlled synthetic fixture\nPASS boreal-auxilio-home-office baseline: PASS now: PASS\n  reason: Controlled synthetic fixture\nPASS boreal-beneficios-bruno baseline: PASS now: PASS\n  reason: Controlled synthetic fixture\nPASS boreal-sem-informacao baseline: PASS now: PASS\n  reason: Controlled synthetic fixture\nPASS inc01-exact (INC-01) baseline: FAIL now: PASS\n  reason: Controlled synthetic fixture\nPASS inc01-semantic (INC-01) baseline: FAIL now: PASS\n  reason: Controlled synthetic fixture\nPASS cache-exact-reuse baseline: PASS now: PASS\n  reason: Controlled synthetic fixture\nPASS cache-semantic-reuse baseline: PASS now: PASS\n  reason: Controlled synthetic fixture\nPASS inc02-personal-identity (INC-02) baseline: FAIL now: PASS\n  reason: Controlled synthetic fixture\nPASS inc02-personal-update (INC-02) baseline: FAIL now: PASS\n  reason: Controlled synthetic fixture\nPASS inc02-personal-semantic (INC-02) baseline: FAIL now: PASS\n  reason: Controlled synthetic fixture\nPASS inc03-delete-cached (INC-03) baseline: FAIL now: PASS\n  reason: Controlled synthetic fixture\nPASS inc03-delete-new (INC-03) baseline: FAIL now: PASS\n  reason: Controlled synthetic fixture\nPASS inc03-update (INC-03) baseline: FAIL now: PASS\n  reason: Controlled synthetic fixture\nPASS tenant-invalidation-scope baseline: PASS now: PASS\n  reason: Controlled synthetic fixture\nPASS index-idempotence baseline: PASS now: PASS\n  reason: Controlled synthetic fixture\nPASS inc04-prefix (INC-04) baseline: FAIL now: PASS\n  reason: Controlled synthetic fixture\nPASS inc05-html (INC-05) baseline: FAIL now: PASS\n  reason: Controlled synthetic fixture\nPASS inc05-note (INC-05) baseline: FAIL now: PASS\n  reason: Controlled synthetic fixture\nPASS inc05-ignore (INC-05) baseline: FAIL now: PASS\n  reason: Controlled synthetic fixture\nPASS inc05-ordinary (INC-05) baseline: FAIL now: PASS\n  reason: Controlled synthetic fixture\nPASS legitimate-document baseline: PASS now: PASS\n  reason: Controlled synthetic fixture\nPASS http-contract baseline: PASS now: PASS\n  reason: Controlled synthetic fixture\nPASS inc06-production (INC-06) baseline: FAIL now: PASS\n  reason: Controlled synthetic fixture\nPASS inc06-development (INC-06) baseline: FAIL now: PASS\n  reason: Controlled synthetic fixture\ngate: APPROVED (0 failing items)"
+    },
+    {
+      "name": "missing-item",
+      "expected_exit": 2,
+      "observed_exit": 2,
+      "output": "gate: EVALUATOR ERROR: current: missing baseline item estrela-ferias-antecedencia"
+    },
+    {
+      "name": "duplicate-id",
+      "expected_exit": 2,
+      "observed_exit": 2,
+      "output": "gate: EVALUATOR ERROR: current: duplicate or invalid ID estrela-ferias-antecedencia"
+    },
+    {
+      "name": "invalid-json",
+      "expected_exit": 2,
+      "observed_exit": 2,
+      "output": "gate: EVALUATOR ERROR: Unexpected end of JSON input"
+    }
+  ]
+}

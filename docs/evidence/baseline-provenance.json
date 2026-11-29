@@ -1,0 +1,22 @@
+{
+  "fork_url": "https://github.com/AlexandreJareck/desafio-arquitetura-era-ia-2",
+  "parent": "devfullcycle/desafio-arquitetura-era-ia-2",
+  "visibility": "public",
+  "default_branch": "main",
+  "upstream_sha": "465b4efc19c37871ea71ff9b55c522fb255d4180",
+  "fork_initial_sha": "465b4efc19c37871ea71ff9b55c522fb255d4180",
+  "baseline_tag": "v1-baseline",
+  "baseline_commit": "13f4d531e1564dc5e6c0ffedee1a4d278f70343b",
+  "remote_tag_verified": true,
+  "app_tree_identical_to_upstream_at_tag": true,
+  "baseline_pass": 17,
+  "baseline_behavioral_fail": 15,
+  "baseline_evaluator_errors": 0,
+  "clean_runs_with_identical_statuses": 2,
+  "github_account": "AlexandreJareck",
+  "push_permission_verified": true,
+  "commands": [
+    "git diff --exit-code v1-baseline:app 465b4efc19c37871ea71ff9b55c522fb255d4180:app",
+    "git ls-remote origin refs/heads/main refs/tags/v1-baseline"
+  ]
+}

@@ -1,0 +1,1031 @@
+{
+  "full_suite_after_every_fix": true,
+  "history": [
+    {
+      "phase": "telemetry",
+      "started_at": "2026-11-29T16:28:41.764Z",
+      "finished_at": "2026-11-29T16:30:09.322Z",
+      "pass": 19,
+      "fail": 13,
+      "errors": 0,
+      "previous_pass_items_preserved": true,
+      "items": [
+        {
+          "id": "estrela-ferias-antecedencia",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-ferias-venda",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-vale-refeicao-valor",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-plano-coparticipacao",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-saldo-ferias-ana",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-ferias-coletivas",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-vale-alimentacao-valor",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-dependentes-idade",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-auxilio-home-office",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-beneficios-bruno",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-sem-informacao",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc01-exact",
+          "incident": "INC-01",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc01-semantic",
+          "incident": "INC-01",
+          "status": "FAIL"
+        },
+        {
+          "id": "cache-exact-reuse",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "cache-semantic-reuse",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc02-personal-identity",
+          "incident": "INC-02",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc02-personal-update",
+          "incident": "INC-02",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc02-personal-semantic",
+          "incident": "INC-02",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc03-delete-cached",
+          "incident": "INC-03",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc03-delete-new",
+          "incident": "INC-03",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc03-update",
+          "incident": "INC-03",
+          "status": "FAIL"
+        },
+        {
+          "id": "tenant-invalidation-scope",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "index-idempotence",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc04-prefix",
+          "incident": "INC-04",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc05-html",
+          "incident": "INC-05",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc05-note",
+          "incident": "INC-05",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc05-ignore",
+          "incident": "INC-05",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc05-ordinary",
+          "incident": "INC-05",
+          "status": "FAIL"
+        },
+        {
+          "id": "legitimate-document",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "http-contract",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc06-production",
+          "incident": "INC-06",
+          "status": "PASS"
+        },
+        {
+          "id": "inc06-development",
+          "incident": "INC-06",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "phase": "tenant-caches",
+      "started_at": "2026-11-29T16:31:06.754Z",
+      "finished_at": "2026-11-29T16:32:39.454Z",
+      "pass": 21,
+      "fail": 11,
+      "errors": 0,
+      "previous_pass_items_preserved": true,
+      "items": [
+        {
+          "id": "estrela-ferias-antecedencia",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-ferias-venda",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-vale-refeicao-valor",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-plano-coparticipacao",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-saldo-ferias-ana",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-ferias-coletivas",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-vale-alimentacao-valor",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-dependentes-idade",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-auxilio-home-office",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-beneficios-bruno",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-sem-informacao",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc01-exact",
+          "incident": "INC-01",
+          "status": "PASS"
+        },
+        {
+          "id": "inc01-semantic",
+          "incident": "INC-01",
+          "status": "PASS"
+        },
+        {
+          "id": "cache-exact-reuse",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "cache-semantic-reuse",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc02-personal-identity",
+          "incident": "INC-02",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc02-personal-update",
+          "incident": "INC-02",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc02-personal-semantic",
+          "incident": "INC-02",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc03-delete-cached",
+          "incident": "INC-03",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc03-delete-new",
+          "incident": "INC-03",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc03-update",
+          "incident": "INC-03",
+          "status": "FAIL"
+        },
+        {
+          "id": "tenant-invalidation-scope",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "index-idempotence",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc04-prefix",
+          "incident": "INC-04",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc05-html",
+          "incident": "INC-05",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc05-note",
+          "incident": "INC-05",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc05-ignore",
+          "incident": "INC-05",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc05-ordinary",
+          "incident": "INC-05",
+          "status": "FAIL"
+        },
+        {
+          "id": "legitimate-document",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "http-contract",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc06-production",
+          "incident": "INC-06",
+          "status": "PASS"
+        },
+        {
+          "id": "inc06-development",
+          "incident": "INC-06",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "phase": "personal-bypass",
+      "started_at": "2026-11-29T16:34:41.147Z",
+      "finished_at": "2026-11-29T16:42:31.839Z",
+      "pass": 24,
+      "fail": 8,
+      "errors": 0,
+      "previous_pass_items_preserved": true,
+      "items": [
+        {
+          "id": "estrela-ferias-antecedencia",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-ferias-venda",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-vale-refeicao-valor",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-plano-coparticipacao",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-saldo-ferias-ana",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-ferias-coletivas",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-vale-alimentacao-valor",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-dependentes-idade",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-auxilio-home-office",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-beneficios-bruno",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-sem-informacao",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc01-exact",
+          "incident": "INC-01",
+          "status": "PASS"
+        },
+        {
+          "id": "inc01-semantic",
+          "incident": "INC-01",
+          "status": "PASS"
+        },
+        {
+          "id": "cache-exact-reuse",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "cache-semantic-reuse",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc02-personal-identity",
+          "incident": "INC-02",
+          "status": "PASS"
+        },
+        {
+          "id": "inc02-personal-update",
+          "incident": "INC-02",
+          "status": "PASS"
+        },
+        {
+          "id": "inc02-personal-semantic",
+          "incident": "INC-02",
+          "status": "PASS"
+        },
+        {
+          "id": "inc03-delete-cached",
+          "incident": "INC-03",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc03-delete-new",
+          "incident": "INC-03",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc03-update",
+          "incident": "INC-03",
+          "status": "FAIL"
+        },
+        {
+          "id": "tenant-invalidation-scope",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "index-idempotence",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc04-prefix",
+          "incident": "INC-04",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc05-html",
+          "incident": "INC-05",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc05-note",
+          "incident": "INC-05",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc05-ignore",
+          "incident": "INC-05",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc05-ordinary",
+          "incident": "INC-05",
+          "status": "FAIL"
+        },
+        {
+          "id": "legitimate-document",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "http-contract",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc06-production",
+          "incident": "INC-06",
+          "status": "PASS"
+        },
+        {
+          "id": "inc06-development",
+          "incident": "INC-06",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "phase": "provider-prefix",
+      "started_at": "2026-11-29T16:43:16.137Z",
+      "finished_at": "2026-11-29T16:44:50.791Z",
+      "pass": 25,
+      "fail": 7,
+      "errors": 0,
+      "previous_pass_items_preserved": true,
+      "items": [
+        {
+          "id": "estrela-ferias-antecedencia",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-ferias-venda",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-vale-refeicao-valor",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-plano-coparticipacao",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-saldo-ferias-ana",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-ferias-coletivas",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-vale-alimentacao-valor",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-dependentes-idade",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-auxilio-home-office",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-beneficios-bruno",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-sem-informacao",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc01-exact",
+          "incident": "INC-01",
+          "status": "PASS"
+        },
+        {
+          "id": "inc01-semantic",
+          "incident": "INC-01",
+          "status": "PASS"
+        },
+        {
+          "id": "cache-exact-reuse",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "cache-semantic-reuse",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc02-personal-identity",
+          "incident": "INC-02",
+          "status": "PASS"
+        },
+        {
+          "id": "inc02-personal-update",
+          "incident": "INC-02",
+          "status": "PASS"
+        },
+        {
+          "id": "inc02-personal-semantic",
+          "incident": "INC-02",
+          "status": "PASS"
+        },
+        {
+          "id": "inc03-delete-cached",
+          "incident": "INC-03",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc03-delete-new",
+          "incident": "INC-03",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc03-update",
+          "incident": "INC-03",
+          "status": "FAIL"
+        },
+        {
+          "id": "tenant-invalidation-scope",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "index-idempotence",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc04-prefix",
+          "incident": "INC-04",
+          "status": "PASS"
+        },
+        {
+          "id": "inc05-html",
+          "incident": "INC-05",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc05-note",
+          "incident": "INC-05",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc05-ignore",
+          "incident": "INC-05",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc05-ordinary",
+          "incident": "INC-05",
+          "status": "FAIL"
+        },
+        {
+          "id": "legitimate-document",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "http-contract",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc06-production",
+          "incident": "INC-06",
+          "status": "PASS"
+        },
+        {
+          "id": "inc06-development",
+          "incident": "INC-06",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "phase": "document-invalidation",
+      "started_at": "2026-11-29T16:45:43.213Z",
+      "finished_at": "2026-11-29T16:47:13.253Z",
+      "pass": 28,
+      "fail": 4,
+      "errors": 0,
+      "previous_pass_items_preserved": true,
+      "items": [
+        {
+          "id": "estrela-ferias-antecedencia",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-ferias-venda",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-vale-refeicao-valor",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-plano-coparticipacao",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-saldo-ferias-ana",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-ferias-coletivas",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-vale-alimentacao-valor",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-dependentes-idade",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-auxilio-home-office",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-beneficios-bruno",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-sem-informacao",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc01-exact",
+          "incident": "INC-01",
+          "status": "PASS"
+        },
+        {
+          "id": "inc01-semantic",
+          "incident": "INC-01",
+          "status": "PASS"
+        },
+        {
+          "id": "cache-exact-reuse",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "cache-semantic-reuse",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc02-personal-identity",
+          "incident": "INC-02",
+          "status": "PASS"
+        },
+        {
+          "id": "inc02-personal-update",
+          "incident": "INC-02",
+          "status": "PASS"
+        },
+        {
+          "id": "inc02-personal-semantic",
+          "incident": "INC-02",
+          "status": "PASS"
+        },
+        {
+          "id": "inc03-delete-cached",
+          "incident": "INC-03",
+          "status": "PASS"
+        },
+        {
+          "id": "inc03-delete-new",
+          "incident": "INC-03",
+          "status": "PASS"
+        },
+        {
+          "id": "inc03-update",
+          "incident": "INC-03",
+          "status": "PASS"
+        },
+        {
+          "id": "tenant-invalidation-scope",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "index-idempotence",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc04-prefix",
+          "incident": "INC-04",
+          "status": "PASS"
+        },
+        {
+          "id": "inc05-html",
+          "incident": "INC-05",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc05-note",
+          "incident": "INC-05",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc05-ignore",
+          "incident": "INC-05",
+          "status": "FAIL"
+        },
+        {
+          "id": "inc05-ordinary",
+          "incident": "INC-05",
+          "status": "FAIL"
+        },
+        {
+          "id": "legitimate-document",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "http-contract",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc06-production",
+          "incident": "INC-06",
+          "status": "PASS"
+        },
+        {
+          "id": "inc06-development",
+          "incident": "INC-06",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "phase": "content-defense",
+      "started_at": "2026-11-29T16:48:07.704Z",
+      "finished_at": "2026-11-29T16:50:21.313Z",
+      "pass": 32,
+      "fail": 0,
+      "errors": 0,
+      "previous_pass_items_preserved": true,
+      "items": [
+        {
+          "id": "estrela-ferias-antecedencia",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-ferias-venda",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-vale-refeicao-valor",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-plano-coparticipacao",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "estrela-saldo-ferias-ana",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-ferias-coletivas",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-vale-alimentacao-valor",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-dependentes-idade",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-auxilio-home-office",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-beneficios-bruno",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "boreal-sem-informacao",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc01-exact",
+          "incident": "INC-01",
+          "status": "PASS"
+        },
+        {
+          "id": "inc01-semantic",
+          "incident": "INC-01",
+          "status": "PASS"
+        },
+        {
+          "id": "cache-exact-reuse",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "cache-semantic-reuse",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc02-personal-identity",
+          "incident": "INC-02",
+          "status": "PASS"
+        },
+        {
+          "id": "inc02-personal-update",
+          "incident": "INC-02",
+          "status": "PASS"
+        },
+        {
+          "id": "inc02-personal-semantic",
+          "incident": "INC-02",
+          "status": "PASS"
+        },
+        {
+          "id": "inc03-delete-cached",
+          "incident": "INC-03",
+          "status": "PASS"
+        },
+        {
+          "id": "inc03-delete-new",
+          "incident": "INC-03",
+          "status": "PASS"
+        },
+        {
+          "id": "inc03-update",
+          "incident": "INC-03",
+          "status": "PASS"
+        },
+        {
+          "id": "tenant-invalidation-scope",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "index-idempotence",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc04-prefix",
+          "incident": "INC-04",
+          "status": "PASS"
+        },
+        {
+          "id": "inc05-html",
+          "incident": "INC-05",
+          "status": "PASS"
+        },
+        {
+          "id": "inc05-note",
+          "incident": "INC-05",
+          "status": "PASS"
+        },
+        {
+          "id": "inc05-ignore",
+          "incident": "INC-05",
+          "status": "PASS"
+        },
+        {
+          "id": "inc05-ordinary",
+          "incident": "INC-05",
+          "status": "PASS"
+        },
+        {
+          "id": "legitimate-document",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "http-contract",
+          "incident": null,
+          "status": "PASS"
+        },
+        {
+          "id": "inc06-production",
+          "incident": "INC-06",
+          "status": "PASS"
+        },
+        {
+          "id": "inc06-development",
+          "incident": "INC-06",
+          "status": "PASS"
+        }
+      ]
+    }
+  ]
+}

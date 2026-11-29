@@ -6,4 +6,11 @@ Observed: Ana receives 18 days from the model; Carlos receives 18 days from `exa
 
 Cause: `main.py:ask` reads both caches before `hr.is_personal` and unconditionally writes both after generation. `cache.py` knows neither employee nor mutable HR state. Adding employee identity alone would leave stale answers after PATCH.
 
+Original causal excerpt in `main.py:ask`, preserved in `v1-baseline`, after response generation:
+
+```python
+cache.put_exact(question, response)
+cache.put_semantic(question, embedding, response)
+```
+
 Decision: [ADR 0001](../adr/0001-answer-caches.md). Evaluation IDs: `inc02-personal-identity`, `inc02-personal-update`, `inc02-personal-semantic`.

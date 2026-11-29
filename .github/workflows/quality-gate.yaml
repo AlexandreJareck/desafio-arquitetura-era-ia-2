@@ -1,0 +1,43 @@
+name: Paired architecture gate
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify protected upstream files and gate integrity
+        run: |
+          git diff --exit-code 465b4efc19c37871ea71ff9b55c522fb255d4180 -- provider-fake/ hr-fake/ edge/ incidents/ app/knowledge_base/ evals/golden.jsonl
+          node --test evals/gate.test.mjs
+      - name: Start clean production environment
+        run: |
+          cp .env.example .env
+          docker compose down -v
+          docker compose up -d --build --wait --wait-timeout 180
+          curl --fail --silent http://localhost:8000/health
+      - name: Run paired gate
+        run: node evals/gate.mjs evals/reports/ci.json
+      - name: Collect service logs
+        if: always()
+        run: |
+          mkdir -p evals/reports
+          docker compose ps > evals/reports/services.txt
+          docker compose logs --no-color > evals/reports/services.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-evidence
+          path: evals/reports/
+      - name: Cleanup
+        if: always()
+        run: docker compose down -v

@@ -76,8 +76,13 @@ def list_documents(tenant_id: str) -> list[dict]:
 
 
 def reindex(tenant_id: str) -> dict:
-    """Indexa os documentos novos ou alterados da empresa. Documentos sem mudança são pulados."""
+    """Reconcile the tenant index with current documents, including revocations."""
     with db.connect() as conn:
+        conn.execute(
+            "DELETE FROM chunks AS c WHERE c.tenant_id = %s AND NOT EXISTS "
+            "(SELECT 1 FROM documents AS d WHERE d.tenant_id = c.tenant_id AND d.doc_id = c.doc_id)",
+            (tenant_id,),
+        )
         documents = conn.execute("SELECT doc_id, title, content, content_hash FROM documents WHERE tenant_id = %s",
                                  (tenant_id,)).fetchall()
         indexed = {r[0]: r[1] for r in conn.execute(
@@ -90,7 +95,7 @@ def reindex(tenant_id: str) -> dict:
             continue
         pieces = chunk(title, content)
         vectors = llm.embed(pieces) if pieces else []
-        with db.connect() as conn:
+        with db.connect() as conn, conn.transaction():
             conn.execute("DELETE FROM chunks WHERE tenant_id = %s AND doc_id = %s", (tenant_id, doc_id))
             for ordinal, (text, vector) in enumerate(zip(pieces, vectors)):
                 conn.execute(
