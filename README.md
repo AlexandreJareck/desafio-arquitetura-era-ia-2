@@ -1,10 +1,10 @@
-# Vereda RH — do incidente à arquitetura confiável
+# Do incidente à arquitetura confiável: IA em produção num assistente de RH
 
 ## Visão geral
 
-Este [fork público](https://github.com/AlexandreJareck/desafio-arquitetura-era-ia-2) evolui o assistente do [desafio oficial da Full Cycle](https://github.com/devfullcycle/desafio-arquitetura-era-ia-2). A aplicação permanece em Python 3.12/FastAPI, com integração HTTP direta ao provider simulado. Os seis incidentes foram reproduzidos antes de qualquer mudança em `app/`, transformados em avaliações determinísticas e corrigidos com evidência observada. Nenhuma chave paga, framework de IA ou serviço externo de avaliação é necessário.
+Este [fork público](https://github.com/AlexandreJareck/mba-desafio-arquitetura-era-ia-2) evolui o assistente do [desafio oficial da Full Cycle](https://github.com/devfullcycle/desafio-arquitetura-era-ia-2). A aplicação permanece em Python 3.12/FastAPI, com integração HTTP direta ao provider simulado. Os seis incidentes foram reproduzidos antes de qualquer mudança em `app/`, transformados em avaliações determinísticas e corrigidos com evidência observada. Nenhuma chave paga, framework de IA ou serviço externo de avaliação é necessário.
 
-A tag publicada [`v1-baseline`](https://github.com/AlexandreJareck/desafio-arquitetura-era-ia-2/tree/v1-baseline) aponta para `13f4d531e1564dc5e6c0ffedee1a4d278f70343b`: nela, `app/` é idêntico ao upstream `465b4efc19c37871ea71ff9b55c522fb255d4180`. Duas execuções limpas produziram 17 PASS, 15 FAIL comportamentais e zero ERROR. A versão corrigida passa nos 32 itens, incluindo os 11 originais do golden e controles positivos dos dois caches.
+A tag publicada [`v1-baseline`](https://github.com/AlexandreJareck/mba-desafio-arquitetura-era-ia-2/tree/v1-baseline) aponta para `13f4d531e1564dc5e6c0ffedee1a4d278f70343b`: nela, `app/` é idêntico ao upstream `465b4efc19c37871ea71ff9b55c522fb255d4180`. Duas execuções limpas produziram 17 PASS, 15 FAIL comportamentais e zero ERROR. A versão corrigida passa nos 32 itens, incluindo os 11 originais do golden e controles positivos dos dois caches.
 
 ## Como rodar
 
@@ -116,9 +116,9 @@ As [provas atuais após o review](docs/evidence/review-fix/gates/gate-outcomes.j
 
 O [workflow](.github/workflows/quality-gate.yaml) executa o mesmo gate em todo push e pull request, falha na subida/saúde/gate e publica o artefato `quality-evidence` com JSON e logs, mesmo em falha. Provas públicas:
 
-- [Execução aprovada na main após o review](https://github.com/AlexandreJareck/desafio-arquitetura-era-ia-2/actions/runs/46312147014).
-- [Execução reprovada no PR de regressão](https://github.com/AlexandreJareck/desafio-arquitetura-era-ia-2/actions/runs/46287033661).
-- [PR temporário #1, sem merge](https://github.com/AlexandreJareck/desafio-arquitetura-era-ia-2/pull/1).
+- [Execução aprovada na main após o review](https://github.com/AlexandreJareck/mba-desafio-arquitetura-era-ia-2/actions/runs/46312147014).
+- [Execução reprovada no PR de regressão](https://github.com/AlexandreJareck/mba-desafio-arquitetura-era-ia-2/actions/runs/46287033661).
+- [PR temporário #1, sem merge](https://github.com/AlexandreJareck/mba-desafio-arquitetura-era-ia-2/pull/1).
 
 As provas originais do CI têm [resultados inspecionados](docs/evidence/ci-outcomes.json) com 32 PASS na main e 30 PASS/2 FAIL de INC-01 no PR, ambos sem ERROR. O PR foi fechado sem merge. Os relatórios históricos estão em [ci-green.json](docs/evidence/ci-green.json) e [ci-red.json](docs/evidence/ci-red.json). O [CI atualizado](docs/evidence/review-fix/ci-outcome.json) também passou com 22 testes unitários e 32 cenários de integração.
 

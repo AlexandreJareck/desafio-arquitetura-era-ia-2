@@ -17,4 +17,4 @@ The complete clean-stack gate passed all 32 scenarios with correlated identities
 
 The [three updated gate proofs](evidence/review-fix/gates/gate-outcomes.json) passed: corrected main had 32 PASS; the original app had 17 PASS, 13 behavioral FAIL for INC-01–INC-05 and two missing-correlation ERROR for INC-06; app stopped had 32 ERROR. Main and production were restored with a clean checkout. [Downgrade report](evidence/review-fix/gates/original-app.json).
 
-[CI for the correction](https://github.com/AlexandreJareck/desafio-arquitetura-era-ia-2/actions/runs/46312147014) passed the 22 unit tests and the 32 integration cases. [CI report](evidence/review-fix/ci.json) and [run metadata](evidence/review-fix/ci-outcome.json). The original tag, baseline and protected upstream files remain unchanged.
+[CI for the correction](https://github.com/AlexandreJareck/mba-desafio-arquitetura-era-ia-2/actions/runs/46312147014) passed the 22 unit tests and the 32 integration cases. [CI report](evidence/review-fix/ci.json) and [run metadata](evidence/review-fix/ci-outcome.json). The original tag, baseline and protected upstream files remain unchanged.
